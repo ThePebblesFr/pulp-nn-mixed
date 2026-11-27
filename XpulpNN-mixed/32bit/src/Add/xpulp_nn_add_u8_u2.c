@@ -42,7 +42,7 @@ void __attribute__ ((noinline)) xpulp_nn_add_u8_u2(
     }
 
     int  Log2Core = log2(n_cores);
-    int chunck = (dim_im_in_y >> Log2Core) + ((dim_im_in_y & (NUM_CORES-1))!=0);
+    int chunck = (((dim_im_in_y) + (NUM_CORES) - 1) / (NUM_CORES));
 
     uint8_t out1, out2, out3, out4;
 

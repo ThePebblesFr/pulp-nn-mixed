@@ -57,6 +57,7 @@ void __attribute__((noinline)) xpulp_nn_mix_conv_u8_u4_i8_4x4(
   uint8_t * pIm2ColBase = pIm2ColBuffer + (4 * core_id * PACK_INT8_SIZE(ch_in) * dim_kernel_x * dim_kernel_y);
   int i_out_y, i_out_x, i_ker_y, i_ker_x;
   int Log2Core;
+  int nEffCores_ = 1;
 
   uint8_t extra_chunk = ((dim_out_y & (NUM_CORES-1)) != 0);
   uint8_t extra_chunk_r;
@@ -67,6 +68,7 @@ void __attribute__((noinline)) xpulp_nn_mix_conv_u8_u4_i8_4x4(
   if(extra_chunk && dim_out_x > 1)
   {
     Log2Core = log2(NUM_CORES >> 1);
+    nEffCores_ = (NUM_CORES >> 1);
     core_id_r = (core_id >> 1);
     dim_out_x_r = (dim_out_x >> 1);
     section = (core_id & 0x1);
@@ -75,6 +77,7 @@ void __attribute__((noinline)) xpulp_nn_mix_conv_u8_u4_i8_4x4(
   else
   {
     Log2Core = log2(NUM_CORES);
+    nEffCores_ = (NUM_CORES);
     core_id_r = core_id;
     dim_out_x_r = dim_out_x;
     section = 0;
@@ -84,7 +87,7 @@ void __attribute__((noinline)) xpulp_nn_mix_conv_u8_u4_i8_4x4(
 
   uint8_t flag_dim_out_x_odd = dim_out_x & 0x01;
 
-  int chunk = (dim_out_y >> Log2Core) + extra_chunk_r;
+  int chunk = (((dim_out_y) + (nEffCores_) - 1) / (nEffCores_));
 
   int start_pixel = min((chunk * core_id_r), dim_out_y);
   int stop_pixel = min(start_pixel + chunk, dim_out_y);

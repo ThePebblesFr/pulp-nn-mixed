@@ -36,7 +36,7 @@ void pulp_nn_linear_i2_i32_i2(
     int core_id = pi_core_id();
     core_id = core_id % nb_dedicated_cores;
     int Log2Core = log2(nb_dedicated_cores);
-    int chunk = (num_o_neurons >> Log2Core) + ((num_o_neurons & (nb_dedicated_cores-1))!=0);
+    int chunk = (((num_o_neurons) + (nb_dedicated_cores) - 1) / (nb_dedicated_cores));
     int start = min(chunk * core_id, num_o_neurons);
     int stop = min(start + chunk, num_o_neurons);
 
@@ -46,7 +46,7 @@ void pulp_nn_linear_i2_i32_i2(
 
     int32_t *pOutBuffer = (int32_t *) pOut + start;
 
-    int lft_neurons = chunk & 0x01;
+    int lft_neurons = (stop - start) & 0x01;
     int stop_even = stop - lft_neurons;
     int i;
 

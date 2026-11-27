@@ -43,7 +43,7 @@ void pulp_nn_linear_u4_u8_i8(
     int core_id = pi_core_id();
     core_id = core_id % nb_dedicated_cores;
     int Log2Core = log2(nb_dedicated_cores);
-    int chunk = (num_o_neurons >> Log2Core) + ((num_o_neurons & (nb_dedicated_cores-1))!=0);
+    int chunk = (((num_o_neurons) + (nb_dedicated_cores) - 1) / (nb_dedicated_cores));
     int start = min(chunk * core_id, num_o_neurons);
     int stop = min(start + chunk, num_o_neurons);
 
@@ -52,7 +52,7 @@ void pulp_nn_linear_u4_u8_i8(
     v4s vecB2[2];
 
     uint8_t *pOutBuffer = (uint8_t *) pOut + start;
-    int lft_neurons = chunk & 0x01;
+    int lft_neurons = (stop - start) & 0x01;
     int stop_even = stop - lft_neurons;
 
     int i;
@@ -176,7 +176,7 @@ void pulp_nn_linear_u4_u8_i8(
         }
         if (flag_batch_norm && flag_relu)
         {
-          *pOutBuffer = pulp_nn_bn_quant_u8(sum, *pKappa, *pLambda, out_shift);
+          *pOutBuffer = pulp_nn_bn_quant_u8(sum, pKappa[i], pLambda[i], out_shift);
           pOutBuffer++;
           pKappa++;
           pLambda++;

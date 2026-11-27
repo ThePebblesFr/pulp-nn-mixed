@@ -53,6 +53,7 @@ void __attribute__((noinline)) xpulp_nn_conv1d_u2_i8_i2_4x4(
   uint8_t * pIm2ColBase = pIm2ColBuffer + (4 * core_id * PACK_INT2_SIZE(ch_in) * dim_kernel_x);
   int i_out_x, i_ker_x;
   int Log2Core;
+  int nEffCores_ = 1;
 
   uint8_t extra_chunk = ((dim_out_x & (NUM_CORES-1)) != 0);
   uint8_t extra_chunk_r;
@@ -60,12 +61,14 @@ void __attribute__((noinline)) xpulp_nn_conv1d_u2_i8_i2_4x4(
   int core_id_r;
 
   Log2Core = log2(NUM_CORES);
+
+  nEffCores_ = (NUM_CORES);
   core_id_r = core_id;
   section = 0;
   extra_chunk_r = extra_chunk;
   extra_chunk = 0;
 
-  int chunk = (dim_out_x >> Log2Core) + extra_chunk_r;
+  int chunk = (((dim_out_x) + (nEffCores_) - 1) / (nEffCores_));
 
   int start_pixel = min((chunk * core_id_r), dim_out_x);
   int stop_pixel = min(start_pixel + chunk, dim_out_x);

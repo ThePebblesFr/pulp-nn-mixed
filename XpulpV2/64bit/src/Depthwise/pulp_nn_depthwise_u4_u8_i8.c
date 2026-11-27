@@ -61,7 +61,7 @@ void pulp_nn_depthwise_u4_u8_i8(
 
   uint16_t ch_min = ch_out >> 1;
 
-  int chunk = (ch_min >> Log2Core) + ((ch_min & (nb_dedicated_cores - 1)) != 0);
+  int chunk = (((ch_min) + (nb_dedicated_cores) - 1) / (nb_dedicated_cores));
 
   int start_channel = min(chunk * core_id, ch_min);
   int stop_channel = min(start_channel + chunk, ch_min);

@@ -55,7 +55,7 @@ void __attribute__ ((noinline))  pulp_nn_avgpool_u8_i4(
     n_cores = dim_im_out_y;
   }
   int Log2Core = log2(n_cores);
-  int chunck = (dim_im_out_y >> Log2Core) + ((dim_im_out_y & (n_cores -1))!=0);
+  int chunck = (((dim_im_out_y) + (n_cores) - 1) / (n_cores));
   int start = chunck * core_id;
   int stop = min(start + chunck, dim_im_out_y);
   int   i_x, i_y;

@@ -51,7 +51,7 @@ void __attribute__ ((noinline)) pulp_nn_add_u8_u8_i2(
     }
 
     int  Log2Core = log2(n_cores);
-    int chunck = (dim_im_in_y >> Log2Core) + ((dim_im_in_y & (nb_dedicated_cores-1))!=0);
+    int chunck = (((dim_im_in_y) + (nb_dedicated_cores) - 1) / (nb_dedicated_cores));
 
     int64_t in1_rq1, in1_rq2, in1_rq3, in1_rq4,
              in2_rq1, in2_rq2, in2_rq3, in2_rq4;

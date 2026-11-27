@@ -52,7 +52,7 @@ void pulp_nn_linear_u4_u2_i8(
     int core_id = pi_core_id();
     core_id = core_id % nb_dedicated_cores;
     int Log2Core = log2(nb_dedicated_cores);
-    int chunk = (num_o_neurons >> Log2Core) + ((num_o_neurons & (nb_dedicated_cores-1))!=0);
+    int chunk = (((num_o_neurons) + (nb_dedicated_cores) - 1) / (nb_dedicated_cores));
     int neuron_left = 0;
     if (chunk & 0x3)
     {

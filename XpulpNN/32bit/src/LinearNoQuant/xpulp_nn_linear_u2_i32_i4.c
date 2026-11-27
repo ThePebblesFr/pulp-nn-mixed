@@ -34,7 +34,7 @@ void __attribute__((noinline)) xpulp_nn_linear_u2_i32_i4(
 
   int core_id = pi_core_id();
   int Log2Core = log2(NUM_CORES);
-  int chunk = (num_o_neurons >> Log2Core) + ((num_o_neurons & (NUM_CORES-1))!=0);
+  int chunk = (((num_o_neurons) + (NUM_CORES) - 1) / (NUM_CORES));
   int start = min(chunk * core_id, num_o_neurons);
   int stop = min(start + chunk, num_o_neurons);
 

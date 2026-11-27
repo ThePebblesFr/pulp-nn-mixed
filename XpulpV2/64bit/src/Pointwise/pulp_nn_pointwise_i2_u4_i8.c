@@ -56,6 +56,7 @@ void pulp_nn_pointwise_i2_u4_i8(
   core_id = core_id % nb_dedicated_cores;
   int i_out_y, i_out_x, i_ker_y, i_ker_x;
   int Log2Core;
+  int nEffCores_ = 1;
 
   uint8_t extra_chunk = ((dim_out_y & (nb_dedicated_cores-1)) != 0);
   uint8_t extra_chunk_r;
@@ -66,6 +67,7 @@ void pulp_nn_pointwise_i2_u4_i8(
   if(extra_chunk && dim_out_x > 1)
   {
     Log2Core = log2(nb_dedicated_cores >> 1);
+    nEffCores_ = (nb_dedicated_cores >> 1);
     core_id_r = (core_id >> 1);
     dim_out_x_r = (dim_out_x >> 1);
     section = (core_id & 0x1);
@@ -74,6 +76,7 @@ void pulp_nn_pointwise_i2_u4_i8(
   else
   {
     Log2Core = log2(nb_dedicated_cores);
+    nEffCores_ = (nb_dedicated_cores);
     core_id_r = core_id;
     dim_out_x_r = dim_out_x;
     section = 0;
@@ -83,7 +86,7 @@ void pulp_nn_pointwise_i2_u4_i8(
 
   uint8_t flag_dim_out_x_odd = dim_out_x & 0x01;
 
-  int chunk = (dim_out_y >> Log2Core) + extra_chunk_r;
+  int chunk = (((dim_out_y) + (nEffCores_) - 1) / (nEffCores_));
 
   int start_pixel = min((chunk * core_id_r), dim_out_y);
   int stop_pixel = min(start_pixel + chunk, dim_out_y);

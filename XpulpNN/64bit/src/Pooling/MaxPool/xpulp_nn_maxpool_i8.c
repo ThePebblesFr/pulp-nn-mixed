@@ -49,7 +49,7 @@ void __attribute__ ((noinline)) xpulp_nn_maxpool_i8(
   int  Log2Core = log2(n_cores);
   int ch_im_in_r = ch_im_in;
 
-  int chunck = (dim_im_in_y >> Log2Core) + ((dim_im_in_y & (NUM_CORES-1))!=0);
+  int chunck = (((dim_im_in_y) + (NUM_CORES) - 1) / (NUM_CORES));
 
   int start = min(chunck * core_id, dim_im_in_y);
   int stop = min(start + chunck, dim_im_in_y);
@@ -99,7 +99,7 @@ void __attribute__ ((noinline)) xpulp_nn_maxpool_i8(
     n_cores = dim_im_out_y;
   }
   Log2Core = log2(n_cores);
-  int chunck2 = (dim_im_out_y >> Log2Core) + ((dim_im_out_y & (NUM_CORES-1))!=0);
+  int chunck2 = (((dim_im_out_y) + (NUM_CORES) - 1) / (NUM_CORES));
   int start2 = chunck2 * core_id;
   int stop2 = min(start2 + chunck2, dim_im_out_y);
 

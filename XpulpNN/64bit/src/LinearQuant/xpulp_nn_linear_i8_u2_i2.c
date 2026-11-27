@@ -50,7 +50,7 @@ void __attribute__((noinline)) xpulp_nn_linear_i8_u2_i2(
 
   int core_id = pi_core_id();
   int Log2Core = log2(NUM_CORES);
-  int chunk = (num_o_neurons >> Log2Core) + ((num_o_neurons & (NUM_CORES-1))!=0);
+  int chunk = (((num_o_neurons) + (NUM_CORES) - 1) / (NUM_CORES));
   int neuron_left = 0;
   if (chunk & 0x3)
   {

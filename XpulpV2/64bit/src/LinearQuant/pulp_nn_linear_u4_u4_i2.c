@@ -46,7 +46,7 @@ void pulp_nn_linear_u4_u4_i2(
     int core_id = pi_core_id();
     core_id = core_id % nb_dedicated_cores;
     int Log2Core = log2(nb_dedicated_cores);
-    int chunk = (num_o_neurons >> Log2Core) + ((num_o_neurons & (nb_dedicated_cores-1))!=0);
+    int chunk = (((num_o_neurons) + (nb_dedicated_cores) - 1) / (nb_dedicated_cores));
     int start = min((chunk << (chunk == 1)) * core_id, num_o_neurons);
     int stop = min(start + (chunk << (chunk == 1)), num_o_neurons);
 
