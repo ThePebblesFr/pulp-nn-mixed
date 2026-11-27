@@ -115,5 +115,5 @@ void __attribute__ ((noinline))  pulp_nn_avgpool_u8_i8(
             }
         }
     }
- pi_cl_team_barrier();
+ // pi_cl_team_barrier();
 }

@@ -125,6 +125,56 @@ void pulp_nn_linear_i8_i8_i8(
           }
         }
     }
+    // if (lft_neurons && (stop - start) > 0)
+    // {
+    //     int sum = 0;
+    //     if (pBias != NULL)
+    //     {
+    //       sum = *(int32_t *)(pBias + 4*i);
+    //     }
+
+    //     int8_t *pA = pIn;
+    //     int8_t *pB = pWeight + (i * dim_vec_wt);
+
+    //     for (int j=0; j<(dim_vec >> 2); j++)
+    //     {
+    //         vecA = *((v4s*)pA);
+    //         vecB = *((v4s*)pB);
+    //         sum = SumDotps4(vecA, vecB, sum);
+    //         pA+=4;
+    //         pB+=4;
+    //     }
+    //     uint16_t col_cnt = dim_vec & 0x3;
+    //     while (col_cnt)
+    //     {
+    //       int8_t inA = *pA;
+    //       pA++;
+    //       int8_t inB = *pB;
+    //       pB++;
+    //       sum += inA * inB;
+    //       col_cnt--;
+    //     }
+    //     if (flag_batch_norm && flag_relu)
+    //     {
+    //       *pOutBuffer = pulp_nn_bn_quant_i8(sum, *pKappa, *pLambda, out_shift);
+    //       pOutBuffer++;
+    //       pKappa++;
+    //       pLambda++;
+    //     }
+    //     else
+    //     {
+    //       if (flag_relu == 1)
+    //       {
+    //         *pOutBuffer = pulp_nn_quant_i8(sum, out_mult, out_shift);
+    //         pOutBuffer++;
+    //       }
+    //       else
+    //       {
+    //         *pOutBuffer = (int8_t) clips8(sum >> out_shift);
+    //         pOutBuffer++;
+    //       }
+    //     }
+    // }
     if (lft_neurons && (stop - start) > 0)
     {
         int sum = 0;
@@ -144,6 +194,7 @@ void pulp_nn_linear_i8_i8_i8(
             pA+=4;
             pB+=4;
         }
+
         uint16_t col_cnt = dim_vec & 0x3;
         while (col_cnt)
         {
@@ -154,12 +205,11 @@ void pulp_nn_linear_i8_i8_i8(
           sum += inA * inB;
           col_cnt--;
         }
+
         if (flag_batch_norm && flag_relu)
         {
-          *pOutBuffer = pulp_nn_bn_quant_i8(sum, *pKappa, *pLambda, out_shift);
+          *pOutBuffer = pulp_nn_bn_quant_i8(sum, pKappa[i], pLambda[i], out_shift);
           pOutBuffer++;
-          pKappa++;
-          pLambda++;
         }
         else
         {
@@ -175,5 +225,5 @@ void pulp_nn_linear_i8_i8_i8(
           }
         }
     }
-    pi_cl_team_barrier();
+    //pi_cl_team_barrier();
 }

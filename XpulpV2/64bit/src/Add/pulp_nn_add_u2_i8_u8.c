@@ -180,5 +180,5 @@ void __attribute__ ((noinline)) pulp_nn_add_u2_i8_u8(
         *pOutBuffer = (uint8_t) out4;
         pOutBuffer++;
     }
-   pi_cl_team_barrier();
+   // pi_cl_team_barrier();
 }

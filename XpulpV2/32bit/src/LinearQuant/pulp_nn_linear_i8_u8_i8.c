@@ -156,10 +156,8 @@ void pulp_nn_linear_i8_u8_i8(
         }
         if (flag_batch_norm && flag_relu)
         {
-          *pOutBuffer = pulp_nn_bn_quant_u8(sum, *pKappa, *pLambda, out_shift);
+          *pOutBuffer = pulp_nn_bn_quant_i8(sum, pKappa[i], pLambda[i], out_shift);
           pOutBuffer++;
-          pKappa++;
-          pLambda++;
         }
         else
         {
@@ -175,5 +173,5 @@ void pulp_nn_linear_i8_u8_i8(
           }
         }
     }
-    pi_cl_team_barrier();
+    // pi_cl_team_barrier();
 }

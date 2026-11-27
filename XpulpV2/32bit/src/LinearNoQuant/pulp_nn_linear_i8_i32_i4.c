@@ -143,5 +143,5 @@ void pulp_nn_linear_i8_i32_i4(
         *pOutBuffer = sum;
         pOutBuffer++;
     }
-    pi_cl_team_barrier();
+    // pi_cl_team_barrier();
 }

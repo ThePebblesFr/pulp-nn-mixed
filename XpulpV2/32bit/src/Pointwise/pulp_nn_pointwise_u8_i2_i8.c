@@ -205,5 +205,5 @@ void pulp_nn_pointwise_u8_i2_i8(
     }
     pOutBuffer+=(extra_chunk * ((dim_out_x_r + ((1 - section) * flag_dim_out_x_odd)) * ch_out));
   }
-  pi_cl_team_barrier();
+  // pi_cl_team_barrier();
 }

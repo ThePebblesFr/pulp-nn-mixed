@@ -122,5 +122,5 @@ void __attribute__ ((noinline))  pulp_nn_avgpool_i4_u4(
             }
         }
     }
- pi_cl_team_barrier();
+ // pi_cl_team_barrier();
 }

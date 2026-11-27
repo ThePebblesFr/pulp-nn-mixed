@@ -188,5 +188,5 @@ void pulp_nn_linear_i8_u2_i4(
           }
         }
     }
-    pi_cl_team_barrier();
+    // pi_cl_team_barrier();
 }

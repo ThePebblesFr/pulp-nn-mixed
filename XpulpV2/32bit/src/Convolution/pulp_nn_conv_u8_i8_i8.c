@@ -53,6 +53,7 @@ void pulp_nn_conv_u8_i8_i8(
 {
   uint16_t ch_in_r = ch_in;
   uint16_t ch_out_r = ch_out;
+  
 
   int core_id = pi_core_id();
   core_id = core_id % nb_dedicated_cores;
@@ -269,5 +270,5 @@ void pulp_nn_conv_u8_i8_i8(
     pOutBuffer+=(extra_chunk * ((dim_out_x_r + ((1 - section) * flag_dim_out_x_odd)) * ch_out_r));
     pIm2Col = pIm2ColBase;
   }
-  pi_cl_team_barrier();
+  // pi_cl_team_barrier();
 }

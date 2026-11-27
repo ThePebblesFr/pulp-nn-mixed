@@ -485,5 +485,5 @@ void pulp_nn_depthwise_u8_u8_i4(
     lambda1+=2;
     i_out_ch+=2;
   }
-  pi_cl_team_barrier();
+  // pi_cl_team_barrier();
 }
